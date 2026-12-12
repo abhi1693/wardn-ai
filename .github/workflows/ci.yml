@@ -83,6 +83,7 @@ jobs:
   frontend:
     uses: abhi1693/actions/.github/workflows/node-ci.yml@v1
     with:
+      enable-cache: true
       checks: '["generate", "lint", "build"]'
       scripts: '{"generate": "ci:frontend-generate", "lint": "web:lint", "build": "ci:frontend-build"}'
       timeout-minutes: 20
@@ -96,6 +97,7 @@ jobs:
   frontend-components:
     uses: abhi1693/actions/.github/workflows/node-ci.yml@v1
     with:
+      enable-cache: true
       checks: '["test"]'
       scripts: '{"test": "web:test:components"}'
       timeout-minutes: 20
@@ -110,6 +112,7 @@ jobs:
   frontend-e2e:
     uses: abhi1693/actions/.github/workflows/node-ci.yml@v1
     with:
+      enable-cache: true
       checks: '["test"]'
       scripts: '{"test": "web:e2e"}'
       timeout-minutes: 30
@@ -124,6 +127,7 @@ jobs:
   docs:
     uses: abhi1693/actions/.github/workflows/node-ci.yml@v1
     with:
+      enable-cache: true
       checks: '["generate", "build"]'
       scripts: '{"generate": "docs:sync:openapi", "build": "docs:build"}'
       timeout-minutes: 15
@@ -136,6 +140,7 @@ jobs:
   security:
     uses: abhi1693/actions/.github/workflows/security.yml@v1
     with:
+      enable-cache: true
       secret-scan: false
       workflow-lint: false
       npm-audit: true
@@ -167,6 +172,7 @@ jobs:
   images:
     uses: abhi1693/actions/.github/workflows/container-images.yml@v1
     with:
+      enable-cache: true
       manifest: .github/images.json
       publish: ${{ github.event_name != 'pull_request' && github.actor != 'dependabot[bot]' }}
       version: ${{ inputs.version }}
